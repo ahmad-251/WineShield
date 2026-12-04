@@ -36,6 +36,8 @@ class FirejailBackend:
                 if not getattr(profile, "private_home", None):
                     raise RuntimeError("wine_prefix requires private_home")
                 args.append(f"--env=WINEPREFIX={os.path.expanduser('~')}/{wine_prefix}")
+            if getattr(profile, "x11_isolation", False):
+                args.append("--x11=xephyr")
             if getattr(profile, "filesystem_isolation", False):
                 args += [
                     "--private-tmp",
