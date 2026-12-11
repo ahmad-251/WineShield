@@ -62,3 +62,12 @@ class FirejailBackend:
                 args, returncode=124,
                 stdout=e.stdout or "", stderr="Timeout: process exceeded limit",
             )
+
+    def list_running(self):
+        import subprocess as sp
+        out = sp.run(["pgrep", "-a", "-f", "firejail"], capture_output=True, text=True)
+        return [line for line in out.stdout.splitlines() if "wine" in line or "notepad" in line or "paint" in line]
+
+    def stop_app(self, app_name):
+        import subprocess as sp
+        return sp.run(["pkill", "-f", f"/usr/bin/firejail.*{app_name}"], capture_output=True, text=True).returncode
