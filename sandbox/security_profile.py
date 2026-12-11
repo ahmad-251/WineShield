@@ -13,3 +13,4 @@ class SecurityProfile:
         self.private_home = os.path.expanduser(f"~/wineshield/apps/{app_name}")
         self.wine_prefix = ".wine"
         self.x11_isolation = True
+        self.seccomp = True
